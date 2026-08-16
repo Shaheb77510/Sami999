@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>𝗦𝗔𝗠𝗜 𝗩𝗛𝗔𝗜 𝟵𝟵𝟵 𝗧𝗘𝗔𝗠 𝗢𝗪𝗡𝗘𝗥</title>
+<style>
+:root { 
+  --neon-green: #00ff66; 
+  --bg-black: #050705; 
+  --card-bg: rgba(8, 12, 8, 0.96); 
+  --gold: #ffea00; 
+  --red: #ff334b; 
+  --violet: #b15eff;
+}
+
+* { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #000; }
+
+/* 🌐 ব্যাকগ্রাউন্ডে DKWIN ওয়েবসাইট */
+.web-frame { 
+  position: absolute; 
+  top: 0; 
+  left: 0; 
+  width: 100%; 
+  height: 100%; 
+  border: none; 
+  z-index: 1; 
+}
+
+.vip-card { 
+  position: fixed; 
+  top: 100px; 
+  left: 30px; 
+  width: 290px; 
+  background: var(--card-bg); 
+  border: 1.5px solid var(--neon-green); 
+  border-radius: 18px; 
+  padding: 16px; 
+  z-index: 999999; 
+  user-select: none;
+  box-shadow: 0 0 15px rgba(0, 255, 102, 0.2);
+}
+
+.floating-server-icon { 
+  position: absolute; 
+  top: -18px; 
+  left: -18px; 
+  width: 52px; 
+  height: 52px; 
+  background: #000; 
+  border: 2px solid var(--neon-green); 
+  border-radius: 50%; 
+  color: var(--neon-green); 
+  display: flex; 
+  align-items: center; 
+  justify-content: center; 
+  font-size: 13px; 
+  font-weight: 900; 
+  cursor: move; 
+  touch-action: none; 
+  text-align: center;
+  box-shadow: 0 0 10px rgba(0, 255, 102, 0.4);
+}
+
+/* ⚡ সামি ভাই টাইটেলের বিশেষ মাল্টিকালার এনিমেটেড লাইটিং */
+.lightning-text {
+  text-align: center;
+  font-weight: 900;
+  font-size: 15px;
+  letter-spacing: 1px;
+  line-height: 1.3;
+  margin-bottom: 5px;
+  text-transform: uppercase;
+  background: linear-gradient(
+    45deg, 
+    #ff0055, #ffcc00, #00ff66, #00ffff, #ff00ff, #ff0055
+  );
+  background-size: 400% 400%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: rainbowGlow 3s ease infinite;
+}
+
+@keyframes rainbowGlow {
+  0% {
+    background-position: 0% 50%;
+    filter: drop-shadow(0 0 8px rgba(255, 0, 85, 0.8));
+  }
+  50% {
+    background-position: 100% 50%;
+    filter: drop-shadow(0 0 12px rgba(0, 255, 255, 0.9));
+  }
+  100% {
+    background-position: 0% 50%;
+    filter: drop-shadow(0 0 8px rgba(0, 255, 102, 0.8));
+  }
+}
+
+.timer-display { 
+  text-align: center; 
+  color: var(--gold); 
+  font-size: 15px; 
+  font-weight: bold; 
+  margin-top: 8px;
+  margin-bottom: 10px; 
+  font-family: monospace; 
+  letter-spacing: 1px; 
+}
+
+.main-size { 
+  text-align: center; 
+  font-size: 38px; 
+  font-weight: 900; 
+  margin: 2px 0; 
+  letter-spacing: 2px;
+  color: var(--neon-green);
+  text-shadow: 0 0 10px var(--neon-green), 0 12px 25px rgba(255, 255, 255, 0.6);
+}
+
+.opp-box { 
+  border: 1px dashed var(--neon-green); 
+  color: var(--neon-green); 
+  font-size: 12px; 
+  padding: 5px; 
+  border-radius: 6px; 
+  text-align: center; 
+  margin: 8px 0; 
+  background: rgba(0, 255, 102, 0.05); 
+  font-weight: bold; 
+  box-shadow: 0 0 8px rgba(0, 255, 102, 0.15);
+}
+
+.table-container { max-height: 140px; overflow-y: auto; margin-top: 8px; cursor: default; }
+table { width: 100%; color: #fff; font-size: 11px; border-collapse: collapse; text-align: center; }
+td { padding: 5px 2px; border-bottom: 1px solid #141814; }
+
+.num-red { color: var(--red); font-weight: bold; }
+.num-green { color: var(--neon-green); font-weight: bold; }
+.num-violet { color: var(--violet); font-weight: bold; }
+
+.win-text { color: var(--neon-green); font-weight: bold; } 
+.jackpot-text { color: var(--gold); font-weight: bold; } 
+.loss-text { color: var(--red); font-weight: bold; }
+
+.login-box { display: flex; flex-direction: column; gap: 8px; text-align: center; margin-top: 5px; }
+.pass-input { 
+  width: 100%; 
+  padding: 8px; 
+  background: #0d110d; 
+  border: 1px solid var(--neon-green); 
+  color: #fff; 
+  border-radius: 8px; 
+  text-align: center; 
+  outline: none; 
+  font-size: 12px; 
+}
+.action-btn { 
+  background: var(--neon-green); 
+  color: #000; 
+  border: none; 
+  padding: 8px; 
+  border-radius: 8px; 
+  font-weight: bold; 
+  cursor: pointer; 
+  font-size: 12px; 
+}
+.tg-btn { 
+  background: #1a93d1; 
+  color: #fff; 
+  text-decoration: none; 
+  padding: 7px; 
+  border-radius: 8px; 
+  font-size: 11px; 
+  display: block; 
+  margin-top: 10px; 
+  text-align: center; 
+  font-weight: bold; 
+}
+</style>
+</head>
+<body>
+
+<!-- 🎮 DKWIN নতুন সাইট লিঙ্ক -->
+<iframe src="https://www.dkwin.xyz/#/register?invitationCode=125321660777" class="web-frame"></iframe>
+
+<div class="vip-card" id="dragCard">
+  <div class="floating-server-icon" id="dragHandle">VIP</div>
+  
+  <!-- ⚡ লাইটিং ইফেক্ট সহ স্যামি ভাইয়ের নাম -->
+  <div class="lightning-text">
+    𝗦𝗔𝗠𝗜 𝗩𝗛𝗔𝗜 𝟵𝟵𝟵<br>𝗧𝗘𝗔𝗠 𝗢𝗪𝗡𝗘𝗥
+  </div>
+  <div class="timer-display" id="gameTimer">00:00</div>
+
+  <div id="authBox" class="login-box">
+    <div style="color:#aaa; font-size:11px;">ENTER ACCESS KEY</div>
+    <input type="password" id="passKey" class="pass-input" placeholder="Enter Key Here">
+    <button class="action-btn" onclick="verifyKey()">UNLOCK PANEL</button>
+  </div>
+
+  <div id="mainPanel" style="display: none;">
+    <div style="text-align:center; color:#888; font-size:11px;" id="periodDisplay">PERIOD: -----------</div>
+    <div class="main-size" id="sizeDisplay">WAIT</div>
+    <div class="opp-box" id="oppDisplay">OPP: -, -</div>
+    <div class="table-container"><table><tbody id="logs"></tbody></table></div>
+  </div>
+
+  <a href="https://t.me/Sami_Officiall_Channel" target="_blank" class="tg-btn">JOIN TELEGRAM CHANNEL</a>
+</div>
+
+<script>
+const correctKey = "KASHIAPUUUUU";
+
+function verifyKey() {
+  const input = document.getElementById('passKey').value;
+  if (input === correctKey) {
+    document.getElementById('authBox').style.display = 'none';
+    document.getElementById('mainPanel').style.display = 'block';
+    initApp();
+  } else {
+    alert("Incorrect VIP Key!");
+  }
+}
+
+let storageData = [];
+let marketState = { period: null, pred: null, opp: "-, -" };
+
+function updateMarketTimer() {
+  const now = new Date();
+  const seconds = now.getSeconds();
+  
+  let remSec = 30 - (seconds % 30);
+  if (remSec === 30) remSec = 0;
+
+  let displaySec = remSec - 1;
+  if (displaySec < 0) displaySec = 29;
+
+  let formattedSec = displaySec < 10 ? '0' + displaySec : displaySec;
+  document.getElementById('gameTimer').innerText = `00:${formattedSec}`;
+}
+setInterval(updateMarketTimer, 200);
+
+const card = document.getElementById('dragCard');
+const handle = document.getElementById('dragHandle');
+let isDragging = false, startX, startY;
+
+function dragStart(e) {
+  startX = (e.type === "touchstart" ? e.touches[0].clientX : e.clientX) - card.offsetLeft;
+  startY = (e.type === "touchstart" ? e.touches[0].clientY : e.clientY) - card.offsetTop;
+  isDragging = true;
+}
+function dragMove(e) {
+  if (isDragging) {
+    let currentX = e.type === "touchmove" ? e.touches[0].clientX : e.clientX;
+    let currentY = e.type === "touchmove" ? e.touches[0].clientY : e.clientY;
+    card.style.left = (currentX - startX) + 'px';
+    card.style.top = (currentY - startY) + 'px';
+  }
+}
+function dragEnd() { isDragging = false; }
+
+handle.addEventListener('mousedown', dragStart);
+document.addEventListener('mousemove', dragMove);
+document.addEventListener('mouseup', dragEnd);
+handle.addEventListener('touchstart', dragStart, {passive: true});
+document.addEventListener('touchmove', dragMove, {passive: true});
+document.addEventListener('touchend', dragEnd);
+
+function getNumberColorClass(num) {
+  let n = Number(num);
+  if (n === 0 || n === 5) return "num-violet";
+  if ([2, 4, 6, 8].includes(n)) return "num-red";
+  return "num-green";
+}
+
+function updateLogsDisplay() {
+  document.getElementById('logs').innerHTML = storageData.map(i => `<tr><td>${i.p}</td><td>${i.pre}</td><td class="${getNumberColorClass(i.num)}">${i.num}</td><td class="${i.cls}">${i.st}</td></tr>`).join('');
+}
+
+function analyzeCustomLogic(list) {
+  if (!list || list.length < 7) return "BIG";
+
+  const getBS = (num) => Number(num) >= 5 ? "B" : "S";
+
+  let r0 = getBS(list[0].number);
+  let r1 = getBS(list[1].number);
+  let r2 = getBS(list[2].number);
+  let r3 = getBS(list[3].number);
+
+  if (r3 !== r2 && r2 === r1 && r1 !== r0) {
+    return r0 === "B" ? "SMALL" : "BIG";
+  }
+
+  if (r3 !== r2 && r2 !== r1 && r1 !== r0) {
+    return r0 === "B" ? "SMALL" : "BIG";
+  }
+
+  let bigs = 0;
+  for (let i = 0; i < 4; i++) {
+    if (getBS(list[i].number) === "B") bigs++;
+  }
+  return bigs >= 2 ? "BIG" : "SMALL";
+}
+
+function calculate50RoundOPP(list, predictionType) {
+  let targetSet = (predictionType === "BIG") ? [5, 6, 7, 8, 9] : [0, 1, 2, 3, 4];
+  let scores = {};
+  targetSet.forEach(n => scores[n] = 0);
+
+  let limit = Math.min(list.length, 50);
+
+  for (let i = 0; i < limit; i++) {
+    let num = Number(list[i].number);
+    if (targetSet.includes(num)) {
+      if (i < 10) scores[num] += 3;
+      else if (i < 25) scores[num] += 2;
+      else scores[num] += 1;
+    }
+  }
+
+  let sorted = Object.keys(scores).sort((a, b) => scores[b] - scores[a]).map(Number);
+  return `${sorted[0]}, ${sorted[1]}`;
+}
+
+async function fetch2000RoundsData() {
+  const baseUrl = "https://draw.ar-lottery01.com/WinGo/WinGo_30S/GetHistoryIssuePage.json";
+  let fetchRequests = [];
+  for (let page = 1; page <= 20; page++) {
+    fetchRequests.push(fetch(`${baseUrl}?pageNo=${page}&pageSize=100`).then(r => r.json()).catch(() => null));
+  }
+  let responses = await Promise.all(fetchRequests);
+  let fullList = [];
+  responses.forEach(res => { if (res && res.data && res.data.list) { fullList.push(...res.data.list); } });
+  return fullList;
+}
+
+async function fetchMarket() {
+  try {
+    const list = await fetch2000RoundsData();
+    if (!list || list.length === 0) return;
+    const last = list[0];
+    const newPeriod = BigInt(last.issueNumber) + 1n;
+    if (newPeriod !== marketState.period) {
+      if (marketState.period) {
+        const actualType = last.number >= 5 ? "BIG" : "SMALL";
+        const actualNum = Number(last.number);
+        let jackpot = marketState.opp.split(',').map(n => Number(n.trim()));
+        
+        let status = jackpot.includes(actualNum) ? "JACKPOT ★" : (marketState.pred === actualType ? "WIN" : "LOSS");
+        let cls = status === "WIN" ? "win-text" : (status === "JACKPOT ★" ? "jackpot-text" : "loss-text");
+        
+        storageData.unshift({ p: marketState.period.toString().slice(-3), pre: marketState.pred, num: last.number, st: status, cls: cls });
+        if (storageData.length > 50) storageData.pop();
+      }
+      
+      let nextPrediction = analyzeCustomLogic(list);
+      marketState.pred = nextPrediction;
+      marketState.opp = calculate50RoundOPP(list, marketState.pred);
+      marketState.period = newPeriod;
+    }
+    
+    document.getElementById('periodDisplay').innerText = "PERIOD: " + marketState.period;
+    document.getElementById('sizeDisplay').innerText = marketState.pred;
+    document.getElementById('oppDisplay').innerText = "OPP: " + marketState.opp;
+    updateLogsDisplay();
+  } catch(e) {}
+}
+
+function initApp() { setInterval(fetchMarket, 1500); }
+</script>
+</body>
+</html>
